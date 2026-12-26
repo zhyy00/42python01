@@ -8,7 +8,7 @@ class Plant:
 
     def show(self) -> None:
         print(
-            f"{self.name.capitalize()}: "
+            f"{self.name}: "
             f"{self.height:.1f}cm, {self._age} days old"
         )
 
