@@ -3,57 +3,46 @@
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self.__height: float = None
-        self.__age: int = None
-
-        self.set_height(height)
-        self.set_age(age)
+        self._height: float = height if height >= 0 else 0
+        self._age: int = age if age >= 0 else 0
+        if height < 0:
+            print(f"{self.name}: Error, height can't be negative")
+        if age < 0:
+            print(f"{self.name}: Error, age can't be negative")
 
     def set_height(self, height: float) -> None:
-        if (height >= 0):
-            if not self.get_height():
-                self.__height = height
-            else:
-                self.__height = height
-                print(f"({self.name}) Height updated to {self.__height}cm.")
-        else:
-            print("Negative height rejected.")
+        if height < 0:
+            print(f"{self.name}: Error, height can't be negative")
+            print("Height update rejected")
+            return
+        self._height = height
+        print(f"({self.name}) Height updated: {self._height}cm.")
 
     def set_age(self, age: int) -> None:
-        if (age >= 0):
-            if not self.get_age():
-                self.__age = age
-            else:
-                self.__age = age
-                print(f"({self.name}) Age updated to {self.__age} days.")
-        else:
-            print("Negative age rejected.")
+        if age < 0:
+            print(f"{self.name}: Error, age can't be negative")
+            print("Age update rejected")
+            return
+        self._age = age
+        print(f"({self.name}) Age updated: {self._age} days.")
 
     def get_height(self) -> float:
-        return self.__height
+        return self._height
 
     def get_age(self) -> int:
-        return self.__age
+        return self._age
 
     def show(self) -> None:
         print(
             f"{self.name}: "
-            f"{self.get_height():.1f}cm, {self.get_age()} days old"
+            f"{self._height:.1f}cm, {self._age} days old"
         )
 
     def grow(self, growth: float = 1) -> None:
-        self.__height += growth
+        self.set_height(self._height + growth)
 
     def age(self, growth: int = 1) -> None:
-        self.__age += growth
-
-
-def create_plants(plant_list: list[dict]) -> list[Plant]:
-    plants = []
-    for p in plant_list:
-        new_plant = Plant(p["name"], p["height"], p["age"])
-        plants.append(new_plant)
-    return plants
+        self.set_age(self._age + growth)
 
 
 def main() -> None:
