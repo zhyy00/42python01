@@ -19,24 +19,16 @@ class Plant:
         self._age += growth
 
 
-def create_plants(plant_list: list[dict]) -> list[Plant]:
-    plants = []
-    for p in plant_list:
-        new_plant = Plant(p["name"], p["height"], p["age"])
-        plants.append(new_plant)
-    return plants
-
-
 def main() -> None:
-    plants = create_plants([
-        {"name": "Rose", "height": 89, "age": 10},
-        {"name": "Orchid", "height": 61, "age": 83},
-        {"name": "Coconut", "height": 16, "age": 569},
-        {"name": "Orange", "height": 48, "age": 896},
-        {"name": "Monster", "height": 960, "age": 456},
-        {"name": "Coffee", "height": 15, "age": 78},
-        {"name": "Killer", "height": 5560, "age": 1000},
-    ])
+    plants = [
+        Plant("Rose", 89, 10),
+        Plant("Orchid", 61, 83),
+        Plant("Coconut", 16, 569),
+        Plant("Orange", 48, 896),
+        Plant("Monster", 960, 456),
+        Plant("Coffee", 15, 78),
+        Plant("Killer", 5560, 1000),
+    ]
     print("=== Plant Factory Output ===")
     for p in plants:
         print("Created: ", end="")
